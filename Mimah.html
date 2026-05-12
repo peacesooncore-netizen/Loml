@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mimah ❤️</title>
+
+<style>
+    body{
+        margin:0;
+        overflow:hidden;
+        background:black;
+        font-family:Arial, sans-serif;
+    }
+
+    .text{
+        position:absolute;
+        width:100%;
+        top:40%;
+        text-align:center;
+        color:white;
+        z-index:10;
+    }
+
+    h1{
+        color:hotpink;
+        font-size:50px;
+        animation: glow 2s infinite alternate;
+    }
+
+    h2{
+        font-size:30px;
+        color:white;
+    }
+
+    @keyframes glow{
+        from{
+            text-shadow:0 0 10px hotpink;
+        }
+        to{
+            text-shadow:0 0 25px red;
+        }
+    }
+
+    .heart{
+        position:absolute;
+        color:red;
+        font-size:25px;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp{
+        from{
+            transform:translateY(100vh);
+            opacity:1;
+        }
+        to{
+            transform:translateY(-120vh);
+            opacity:0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="text">
+    <h1>I LOVE YOU MIMAH ❤️</h1>
+    <h2>Happy Birthday In Advance 🎉</h2>
+</div>
+
+<script>
+    function createHeart(){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
